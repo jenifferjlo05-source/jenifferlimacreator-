@@ -229,6 +229,8 @@
   .pilha > .card-video[data-pos="0"]{z-index:3;transform:none}
   .pilha > .card-video[data-pos="1"]{z-index:2;transform:translateX(34%) rotate(6deg) scale(.88);filter:saturate(.6) brightness(.92) opacity(.85)}
   .pilha > .card-video[data-pos="-1"]{z-index:1;transform:translateX(-34%) rotate(-6deg) scale(.88);filter:saturate(.6) brightness(.92) opacity(.85)}
+  /* com 4 ou mais destaques, os cards além dos vizinhos ficam escondidos atrás da pilha */
+  .pilha > .card-video:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="-1"]){z-index:0;transform:scale(.8);opacity:0;visibility:hidden;pointer-events:none}
   .pilha > .card-video:not([data-pos="0"]){cursor:pointer}
   .pilha > .card-video[data-pos="0"]:hover{transform:translateY(-6px)}
   .pilha img{-webkit-user-drag:none}
@@ -580,7 +582,7 @@
       <span class="etiqueta">ARQUIVO 02</span>
       <span class="script">Os queridinhos</span>
       <h2 id="titulo-destaques">Conteúdos de destaque</h2>
-      <p>Três vídeos que mostram como eu transformo produto em desejo.</p>
+      <p>Vídeos que mostram como eu transformo produto em desejo.</p>
     </div>
     <!-- Os cards são gerados a partir do array DESTAQUES no script.
          LINK DO VÍDEO: campo "link" de cada item.
@@ -588,7 +590,7 @@
          Enquanto "capa" estiver vazio, aparece o bloco em degradê. -->
     <div class="carrossel revelar" role="region" aria-roledescription="carrossel" aria-label="Conteúdos de destaque">
       <div class="carrossel-topo">
-        <span class="contador-pilha" id="contador-pilha" aria-live="polite">01 / 03</span>
+        <span class="contador-pilha" id="contador-pilha" aria-live="polite">01 / 04</span>
         <div class="setas">
           <button class="seta" type="button" data-dir="-1" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="seta" type="button" data-dir="1" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -794,6 +796,14 @@ const MARCAS = ["Eudora", "Color Wow", "Garnier", "Márcia Cosméticos", "Natura
    capa: imagem vertical 9:16 (ex: "capa-reel-1.jpg" ou IMAGENS.nome). Vazio = bloco em degradê
    titulo: nome do vídeo | contexto: frase opcional embaixo do título (deixe "" para não mostrar) */
 const DESTAQUES = [
+  {
+    etiqueta: "FORJA ASSESSORIA",
+    link: "https://www.instagram.com/reel/DfnimN2PnVH/",
+    capa: capaYoutube("https://youtube.com/shorts/17V4TpryOmY"),
+    numero: "1.074", rotulo: "views no reels",
+    titulo: "Meu treino com a Forja",
+    contexto: ""
+  },
   {
     etiqueta: "MÉLIUZ",
     link: "https://www.instagram.com/reel/Dd4EdJ8xmfm/",
