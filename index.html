@@ -274,6 +274,8 @@
   .trabalho .info{padding:14px 4px 4px;text-align:center}
   .trabalho p{font-size:.85rem;color:var(--texto-suave);margin:0 0 12px}
   .trabalho .assistir{font-size:.7rem;padding:8px 14px}
+  .ver-mais-linha{text-align:center;margin-top:36px}
+  .ver-mais-linha:has(> [hidden]){display:none}
 
   /* ---------- Mural de fotos com produtos ---------- */
   .mural-secao{border-block:1px solid rgba(63,34,25,.1)}
@@ -615,6 +617,7 @@
       <div class="abas" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
       <div class="pasta-corpo">
         <ul class="galeria" id="galeria" aria-live="polite"></ul>
+        <div class="ver-mais-linha"><button class="btn btn-creme" id="ver-mais" type="button" aria-controls="galeria" aria-expanded="false" hidden>Ver mais</button></div>
       </div>
     </div>
   </div>
@@ -842,6 +845,7 @@ const NICHOS = [
 /* Trabalhos da galeria
    nicho: precisa ser um dos ids acima (nichos sem trabalho não aparecem nas abas)
    link: endereço do vídeo
+   destaque: true = aparece entre os 4 vídeos da aba "Todos" (os outros ficam no "Ver mais")
    imagem: capa do trabalho. Vazio = usa a capa do próprio YouTube automaticamente
    (para outros sites, coloque o nome de uma imagem, ex: "eudora-1.jpg") */
 const TRABALHOS = [
@@ -855,12 +859,12 @@ const TRABALHOS = [
   { nicho: "beleza", titulo: "Natura",            descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/_y3txffcSiM", imagem: "" },
   { nicho: "beleza", titulo: "Garnier",           descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/BSlo5sbkl48", imagem: "" },
   { nicho: "beleza", titulo: "Nivea",             descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/8MfdTTK2b40", imagem: "" },
-  { nicho: "skincare", titulo: "L'Oréal Paris",   descricao: "Vídeo UGC de protetor solar", link: "https://youtube.com/shorts/W1fVBE7s_MQ", imagem: "" },
-  { nicho: "beleza", titulo: "Dove",              descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/M0kBpRQ9uKw", imagem: "" },
+  { nicho: "skincare", titulo: "L'Oréal Paris",   descricao: "Vídeo UGC de protetor solar", link: "https://youtube.com/shorts/W1fVBE7s_MQ", imagem: "", destaque: true },
+  { nicho: "beleza", titulo: "Dove",              descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/M0kBpRQ9uKw", imagem: "", destaque: true },
   { nicho: "beleza", titulo: "Rexona",            descricao: "Vídeo UGC de autocuidado", link: "https://youtube.com/shorts/AccJSQsokaU", imagem: "rexona.jpg" },
   { nicho: "beleza", titulo: "Lux",               descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/hVfXLtJhOeM", imagem: "" },
-  { nicho: "tech",   titulo: "Méliuz",            descricao: "Vídeo UGC de tecnologia", link: "https://youtube.com/shorts/eyqhV5FUkQI", imagem: "" },
-  { nicho: "fitness", titulo: "Forja Assessoria", descricao: "Vídeo UGC de app fitness", link: "https://youtube.com/shorts/17V4TpryOmY", imagem: "" }
+  { nicho: "tech",   titulo: "Méliuz",            descricao: "Vídeo UGC de tecnologia", link: "https://youtube.com/shorts/eyqhV5FUkQI", imagem: "", destaque: true },
+  { nicho: "fitness", titulo: "Forja Assessoria", descricao: "Vídeo UGC de app fitness", link: "https://youtube.com/shorts/17V4TpryOmY", imagem: "", destaque: true }
 ];
 
 /* Mural de fotos com produtos
@@ -987,10 +991,14 @@ const filtros = $("#filtros");
 filtros.innerHTML = NICHOS.filter(n => n.id === "todos" || TRABALHOS.some(t => t.nicho === n.id)).map((n, i) =>
   `<button type="button" class="aba-filtro" data-nicho="${esc(n.id)}" aria-pressed="${i === 0}">${esc(n.nome)}</button>`).join("");
 const nomeNicho = (id) => (NICHOS.find(n => n.id === id) || { nome: id }).nome;
-$("#galeria").innerHTML = TRABALHOS.map(t => {
+/* Quantos vídeos cada aba mostra antes do "Ver mais" */
+const POR_ABA = 4;
+/* os vídeos com destaque: true vêm primeiro em todas as abas */
+const trabalhosOrdenados = TRABALHOS.filter(t => t.destaque).concat(TRABALHOS.filter(t => !t.destaque));
+$("#galeria").innerHTML = trabalhosOrdenados.map(t => {
   const capa = t.imagem || capaYoutube(t.link);
   return `
-  <li class="trabalho" data-nicho="${esc(t.nicho)}">
+  <li class="trabalho" data-nicho="${esc(t.nicho)}"${t.destaque ? " data-destaque" : ""}>
     <a href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="Assistir vídeo para ${esc(t.titulo)}, nicho ${esc(nomeNicho(t.nicho))}">
       <span class="fita" aria-hidden="true">${esc(t.titulo)}</span>
       <div class="capa-video">
@@ -1004,15 +1012,38 @@ $("#galeria").innerHTML = TRABALHOS.map(t => {
     </a>
   </li>`;
 }).join("");
+/* Cada aba mostra só POR_ABA vídeos; "Ver mais" abre o resto daquela aba.
+   Na aba Todos, os vídeos mostrados são os marcados com destaque: true. */
+const verMais = $("#ver-mais");
+let nichoAtual = "todos", expandido = false;
+function atualizarGaleria() {
+  const itens = [...document.querySelectorAll(".trabalho")];
+  const daAba = itens.filter(i => nichoAtual === "todos" || i.dataset.nicho === nichoAtual);
+  const escolhidos = nichoAtual === "todos" ? daAba.filter(i => i.hasAttribute("data-destaque")) : [];
+  const resumo = (escolhidos.length ? escolhidos : daAba).slice(0, POR_ABA);
+  const visiveis = expandido ? daAba : resumo;
+  itens.forEach(i => { i.hidden = !visiveis.includes(i); });
+  const escondidos = daAba.length - resumo.length;
+  verMais.hidden = escondidos <= 0;
+  verMais.textContent = expandido ? "Ver menos" : `Ver mais (${escondidos})`;
+  verMais.setAttribute("aria-expanded", expandido);
+}
 filtros.addEventListener("click", (e) => {
   const btn = e.target.closest(".aba-filtro");
   if (!btn) return;
-  const nicho = btn.dataset.nicho;
+  nichoAtual = btn.dataset.nicho;
+  expandido = false;
   filtros.querySelectorAll(".aba-filtro").forEach(b => b.setAttribute("aria-pressed", b === btn));
-  document.querySelectorAll(".trabalho").forEach(item => {
-    item.hidden = !(nicho === "todos" || item.dataset.nicho === nicho);
-  });
+  atualizarGaleria();
 });
+verMais.addEventListener("click", () => {
+  expandido = !expandido;
+  atualizarGaleria();
+  /* ao fechar, volta para o começo da pasta se ela ficou para cima da tela */
+  const pasta = $(".pasta-galeria");
+  if (!expandido && pasta.getBoundingClientRect().top < 0) pasta.scrollIntoView({ behavior: reduzMovimento ? "auto" : "smooth" });
+});
+atualizarGaleria();
 
 /* Esteira de fotos: repete as fotos até encher a tela e duplica para o loop não ter emenda */
 function montarTrilha(lista, el, acessivel) {
