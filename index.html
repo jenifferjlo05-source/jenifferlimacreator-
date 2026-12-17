@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#f6a9c4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Agbalumo&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Paleta (inspirada no post "13 coisas" e no mídia kit) */
     --rosa-fundo:#f3b6c7;   /* fundo rosa do post */
     --rosa-forte:#c9606f;   /* rosa */
     --vermelho:#b5474f;     /* vermelho intenso */
-    --pasta:#b5474f;        /* vermelho da pasta */
-    --pasta-tras:#d9899a;   /* parte de trás da pasta */
+    --pasta:#f3b6c7;        /* vermelho da pasta */
+    --pasta-tras:#f8d3de;   /* parte de trás da pasta */
     --rosa-claro:#f9d3dd;   /* rosa claro dos cards */
     --nude:#fdeef1;         /* nude claro */
     --amarelo:#f7d9e1;      /* amarelo suave / fita */
@@ -31,6 +31,7 @@
     --fonte-titulo:"Poppins", system-ui, sans-serif;
     --fonte-script:"Poppins", system-ui, sans-serif;
     --fonte-corpo:"Poppins", system-ui, sans-serif;
+    --fonte-detalhe:"Agbalumo", Georgia, serif;  /* fonte secundária: só em detalhes */
     --largura:1160px;
     /* SUA FOTO: está embutida aqui para o site continuar sendo um arquivo só.
        Para trocar, salve a nova foto ao lado do index.html e troque a linha abaixo por:
@@ -502,6 +503,32 @@
   .publico h3,.prints h3,.servico h3,.entrega h3,.canais-titulo,.rede-seg,.publico .grande strong,.card-video .numero,.faixa-trilha span,.tarja-grupo .bf{font-weight:700;letter-spacing:-.02em}
   .faixa-trilha span{font-size:1.1rem}
   .capa h1{text-transform:none;font-size:clamp(2.2rem,4.4vw,3.7rem);line-height:1.08;letter-spacing:-.025em;text-shadow:none}
+  /* Pastas e faixas em rosa, com texto vinho */
+  .pasta,.capa .kicker,.capa h1,.canais-titulo{color:var(--carvao)}
+  .aba{color:var(--carvao)}
+  .capa .frase,.canais-texto{color:var(--texto)}
+  .kicker .traco{background:var(--carvao)}
+  .kicker .sep{color:var(--carvao)}
+  .btn-creme{background:var(--vermelho);color:#fff}
+  .btn-contorno{border-color:var(--carvao);color:var(--carvao)}
+  .btn-contorno:hover{background:var(--carvao);color:var(--creme)}
+  .aba-filtro{color:var(--carvao)}
+  .aba-filtro[aria-pressed="true"]{color:var(--carvao)}
+  .faixa{background:var(--pasta)}
+  .faixa-trilha span{color:var(--carvao)}
+  .faixa-trilha svg{fill:var(--vermelho)}
+  .faixa-rosa{background:var(--pasta)}
+  .servicos-foto::after{background:rgba(243,182,199,.88)}
+  .faixa-rosa .cabecalho-secao h2{color:var(--carvao)}
+  .faixa-rosa .cabecalho-secao p{color:var(--texto)}
+  .faixa-rosa .cabecalho-secao .script{color:var(--vermelho)}
+  /* Fonte secundária (Agbalumo) só nos detalhes: nome, faixa de marcas e números grandes */
+  .logo,.sobre-texto .assinatura,.faixa-trilha span,.rede-seg,.publico .grande strong{font-family:var(--fonte-detalhe);font-weight:400;letter-spacing:0}
+  .logo{font-size:1.45rem}
+  footer .logo{font-size:2.4rem}
+  .sobre-texto .assinatura{font-size:1.7rem}
+  .faixa-trilha span{font-size:1.3rem}
+  .polaroid .legenda-mao{font-family:var(--fonte-detalhe);font-weight:400;text-transform:none;letter-spacing:0;font-size:1.25rem;color:var(--vermelho)}
 </style>
 </head>
 <body>
