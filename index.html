@@ -236,6 +236,16 @@
   .rede dd{margin:0 0 4px;font-weight:700;font-size:1.25rem;color:var(--vermelho)}
   .rede dl div{display:flex;flex-direction:column}
   .rede dd{order:1}
+  .prints{max-width:940px;margin:56px auto 0;text-align:center}
+  .prints h3{font-family:var(--fonte-titulo);font-weight:400;font-size:1.6rem;color:var(--carvao);margin:0}
+  .prints > p{color:var(--texto-suave);font-size:.92rem;margin:4px 0 24px}
+  .prints-grade{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:18px;align-items:start}
+  .print{display:block;background:#fff;border-radius:12px;padding:10px 10px 8px;box-shadow:var(--sombra-sm);text-decoration:none;transition:transform .2s}
+  .print:hover{transform:translateY(-3px)}
+  .print img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #eee}
+  .print span{display:block;font-size:.78rem;font-weight:600;color:var(--vermelho);margin-top:8px}
+  .print-alto{grid-column:3;grid-row:1/3}
+  .print-largo{grid-column:1/3}
   .metricas-nota{text-align:center;color:var(--texto-suave);font-size:.85rem;margin:40px auto 0;max-width:620px}
   .card-video{position:relative;display:block;text-decoration:none;color:var(--carvao);background:var(--creme);border-radius:var(--raio);padding:30px 16px 24px;box-shadow:var(--sombra);transition:transform .35s ease}
   /* Pilha de destaques: um card na frente e os outros espiando atrás */
@@ -437,6 +447,8 @@
     .papel-grande > .fita.f2{display:none}
     .metricas-grade{grid-template-columns:1fr;gap:36px}
     .publico{grid-template-columns:1fr 1fr;gap:24px 12px}
+    .prints-grade{grid-template-columns:1fr 1fr;gap:12px}
+    .print-alto,.print-largo{grid-column:1/-1;grid-row:auto}
     .publico .idades{grid-column:1/-1;order:3}
     .rede{padding:36px 18px 22px}
     .rede dd{font-size:1.1rem}
@@ -649,13 +661,13 @@
       <article class="rede">
         <span class="fita" aria-hidden="true">TikTok</span>
         <div class="rede-topo">
-          <p class="rede-seg">2,5 mil<small>seguidores</small></p>
+          <p class="rede-seg">+2,5 mil<small>seguidores</small></p>
           <a href="https://www.tiktok.com/@dailyjen.z" target="_blank" rel="noopener">@dailyjen.z</a>
         </div>
         <dl>
-          <div><dt>visualizações em 28 dias</dt><dd>76,7 mil</dd></div>
-          <div><dt>no meu vídeo mais visto</dt><dd>41 mil</dd></div>
-          <div><dt>comentários em 28 dias</dt><dd>819</dd></div>
+          <div><dt>visualizações em 28 dias</dt><dd>92,1 mil</dd></div>
+          <div><dt>curtidas em 28 dias</dt><dd>8,9 mil</dd></div>
+          <div><dt>comentários em 28 dias</dt><dd>1 mil</dd></div>
         </dl>
       </article>
       <article class="rede publico">
@@ -670,7 +682,18 @@
         <p class="grande"><strong>94%</strong><span>no Brasil</span></p>
       </article>
     </div>
-    <p class="metricas-nota revelar">Instagram: dados de 16/12/2026, do painel profissional. TikTok: dados de 11/12/2026, do TikTok Studio.</p>
+    <!-- PRINTS: arquivos na pasta prints/. Troque os arquivos e as datas quando atualizar os números -->
+    <div class="prints revelar">
+      <h3>Direto do meu painel</h3>
+      <p>Prints reais do Instagram e do TikTok. Toque para ver em tamanho grande.</p>
+      <div class="prints-grade">
+        <a class="print" href="prints/instagram-sumario.jpg" target="_blank" rel="noopener"><img src="prints/instagram-sumario.jpg" alt="Print do Instagram: 43.266 visualizações e 1.613 seguidores em 30 dias" loading="lazy" width="887" height="555"><span>Instagram · últimos 30 dias</span></a>
+        <a class="print" href="prints/tiktok-metricas.jpg" target="_blank" rel="noopener"><img src="prints/tiktok-metricas.jpg" alt="Print do TikTok: 92,1 mil visualizações, 8,9 mil curtidas e 1 mil comentários em 28 dias" loading="lazy" width="863" height="560"><span>TikTok · 18/11 a 15/12</span></a>
+        <a class="print print-largo" href="prints/instagram-conteudo.jpg" target="_blank" rel="noopener"><img src="prints/instagram-conteudo.jpg" alt="Print do Instagram: visualizações por tipo de conteúdo, 19 mil em Reels, 13 mil em Stories e 11 mil em posts" loading="lazy" width="887" height="465"><span>Instagram · views por formato</span></a>
+        <a class="print print-alto" href="prints/instagram-publico.jpg" target="_blank" rel="noopener"><img src="prints/instagram-publico.jpg" alt="Print do Instagram: público 96% mulheres, 56,7% de 25 a 34 anos" loading="lazy" width="887" height="1160"><span>Instagram · público</span></a>
+      </div>
+    </div>
+    <p class="metricas-nota revelar">Instagram: dados de 16/12/2026, do painel profissional. TikTok: dados de 15/12/2026, do TikTok Studio.</p>
   </div>
 </section>
 
