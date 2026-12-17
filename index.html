@@ -214,9 +214,17 @@
   /* Métricas */
   .metricas-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;max-width:940px;margin:0 auto}
   .rede{position:relative;background:#fff;border-radius:10px;padding:40px 32px 30px;box-shadow:var(--sombra)}
-  .rede:nth-child(1){transform:rotate(-1deg)}
-  .rede:nth-child(2){transform:rotate(1deg)}
-  .rede > .fita{position:absolute;top:-14px;left:50%;translate:-50% 0;rotate:-3deg}
+  .rede > .fita{position:absolute;top:-14px;left:50%;translate:-50% 0}
+  .publico{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:32px;align-items:center}
+  .publico h3{grid-column:1/-1;font-family:var(--fonte-titulo);font-weight:400;font-size:1.6rem;color:var(--carvao);margin:0;text-align:center}
+  .publico .grande{text-align:center}
+  .publico .grande strong{display:block;font-family:var(--fonte-titulo);font-weight:400;font-size:clamp(2.6rem,5vw,3.4rem);color:var(--vermelho);line-height:1}
+  .publico .grande span{font-size:.9rem;color:var(--texto-suave)}
+  .idades{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .idades li{display:grid;grid-template-columns:64px 1fr 52px;align-items:center;gap:10px;font-size:.88rem;color:var(--texto-suave)}
+  .idades .barra{height:12px;border-radius:999px;background:var(--rosa-claro);overflow:hidden}
+  .idades .barra i{display:block;height:100%;border-radius:inherit;background:var(--vermelho)}
+  .idades b{color:var(--carvao);text-align:right}
   .rede-topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px dashed var(--rosa-claro);padding-bottom:16px;margin-bottom:18px}
   .rede-topo a{color:var(--vermelho);font-weight:700;text-decoration:none}
   .rede-topo a:hover{text-decoration:underline}
@@ -428,6 +436,8 @@
     .papel-grande{padding:48px 22px 32px}
     .papel-grande > .fita.f2{display:none}
     .metricas-grade{grid-template-columns:1fr;gap:36px}
+    .publico{grid-template-columns:1fr 1fr;gap:24px 12px}
+    .publico .idades{grid-column:1/-1;order:3}
     .rede{padding:36px 18px 22px}
     .rede dd{font-size:1.1rem}
     .pasta-corpo{padding:30px 16px}
@@ -627,13 +637,13 @@
       <article class="rede">
         <span class="fita" aria-hidden="true">Instagram</span>
         <div class="rede-topo">
-          <p class="rede-seg">1.475<small>seguidores</small></p>
+          <p class="rede-seg">1.613<small>seguidores</small></p>
           <a href="https://www.instagram.com/dailyjen.z/" target="_blank" rel="noopener">@dailyjen.z</a>
         </div>
         <dl>
-          <div><dt>visualizações em 30 dias</dt><dd>38 mil</dd></div>
-          <div><dt>contas alcançadas</dt><dd>10,1 mil</dd></div>
-          <div><dt>das views vêm de não seguidores</dt><dd>44%</dd></div>
+          <div><dt>visualizações em 30 dias</dt><dd>43,3 mil</dd></div>
+          <div><dt>contas alcançadas em 30 dias</dt><dd>13,4 mil</dd></div>
+          <div><dt>seguidores novos em 30 dias</dt><dd>+849</dd></div>
         </dl>
       </article>
       <article class="rede">
@@ -648,8 +658,19 @@
           <div><dt>comentários em 28 dias</dt><dd>819</dd></div>
         </dl>
       </article>
+      <article class="rede publico">
+        <span class="fita" aria-hidden="true">quem me acompanha</span>
+        <h3>Meu público no Instagram</h3>
+        <p class="grande"><strong>96%</strong><span>mulheres</span></p>
+        <ul class="idades" aria-label="Faixa etária">
+          <li><span>18–24</span><span class="barra"><i style="width:18.5%"></i></span><b>18,5%</b></li>
+          <li><span>25–34</span><span class="barra"><i style="width:56.7%"></i></span><b>56,7%</b></li>
+          <li><span>35–44</span><span class="barra"><i style="width:19.6%"></i></span><b>19,6%</b></li>
+        </ul>
+        <p class="grande"><strong>94%</strong><span>no Brasil</span></p>
+      </article>
     </div>
-    <p class="metricas-nota revelar">Dados de 11/12/2026, do painel profissional do Instagram e do TikTok Studio.</p>
+    <p class="metricas-nota revelar">Instagram: dados de 16/12/2026, do painel profissional. TikTok: dados de 11/12/2026, do TikTok Studio.</p>
   </div>
 </section>
 
