@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Agbalumo&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* Versão com valores: abra o site com ?valores (ou pelo link /valores/) */
+try { if (new URLSearchParams(location.search).has("valores")) document.documentElement.classList.add("modo-valores"); } catch (e) {}</script>
 <style>
   :root{
     /* Paleta (inspirada no post "13 coisas" e no mídia kit) */
@@ -531,6 +533,33 @@
   .polaroid .legenda-mao{font-family:var(--fonte-detalhe);font-weight:400;text-transform:none;letter-spacing:0;font-size:1.25rem;color:var(--vermelho)}
   .capa .arquivo .renda{transform:rotate(1deg)}
   .cidade{color:var(--texto)!important}
+  /* ===== Investimento (aparece só na versão com valores) ===== */
+  .so-valores{display:none}
+  .modo-valores .so-valores{display:revert}
+  .modo-valores section.so-valores{display:block}
+  .pacotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:980px;margin:0 auto}
+  .pacote{position:relative;background:#fff;border-radius:var(--raio);padding:34px 28px 30px;box-shadow:var(--sombra);display:flex;flex-direction:column}
+  .pacote .selo{position:absolute;top:-13px;left:50%;translate:-50% 0;background:var(--vermelho);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+  .pacote.destaque{outline:2px solid var(--vermelho)}
+  .pacote h3{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--vermelho);margin:0 0 10px}
+  .pacote .preco{font-family:var(--fonte-detalhe);font-size:2.6rem;color:var(--carvao);line-height:1;margin:0}
+  .pacote .por{font-size:.82rem;color:var(--texto-suave);margin:4px 0 18px}
+  .pacote ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.95rem}
+  .pacote li{display:flex;gap:10px;align-items:flex-start}
+  .pacote li::before{content:"\2726";color:var(--vermelho);flex:none}
+  .valores-grade{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:980px;margin:28px auto 0}
+  .valores-bloco{background:#fff;border-radius:var(--raio);padding:30px 32px;box-shadow:var(--sombra)}
+  .valores-bloco h3{font-size:1.3rem;color:var(--carvao);margin:0 0 14px}
+  .avulsos{list-style:none;margin:0;padding:0}
+  .avulsos li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1.5px dashed rgba(181,71,79,.22);font-size:.95rem}
+  .avulsos li:last-child{border-bottom:0}
+  .avulsos b{color:var(--vermelho);white-space:nowrap}
+  .avulsos small{display:block;color:var(--texto-suave);font-size:.8rem}
+  .incluso{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.95rem}
+  .incluso li{display:flex;gap:10px}
+  .incluso li::before{content:"\2713";color:var(--vermelho);font-weight:700;flex:none}
+  .valores-nota{text-align:center;color:var(--texto-suave);font-size:.88rem;max-width:640px;margin:26px auto 0}
+  @media (max-width:860px){.pacotes,.valores-grade{grid-template-columns:1fr;max-width:460px}.pacotes{gap:30px}}
 </style>
 </head>
 <body>
@@ -595,6 +624,7 @@
         <li><a href="#fotos">Fotos</a></li>
         <li><a href="#metricas">Métricas</a></li>
         <li><a href="#servicos">Serviços</a></li>
+        <li class="so-valores"><a href="#investimento">Valores</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -828,6 +858,63 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ INVESTIMENTO (só na versão com valores: link /valores/) ============
+     Para mudar os preços, edite os valores abaixo. -->
+<section id="investimento" class="so-valores rosinha" aria-labelledby="titulo-investimento">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="script">Vamos criar para a sua marca</span>
+      <h2 id="titulo-investimento">Formatos e investimento</h2>
+      <p>Valores de vídeos UGC para a sua marca usar nas redes e em anúncios.</p>
+    </div>
+    <div class="pacotes revelar">
+      <article class="pacote">
+        <h3>Pacote 1</h3>
+        <p class="preco">R$ 250</p>
+        <p class="por">por projeto</p>
+        <ul><li>1 vídeo UGC completo</li><li>Roteiro e edição</li></ul>
+      </article>
+      <article class="pacote destaque">
+        <span class="selo">Mais escolhido</span>
+        <h3>Pacote 2</h3>
+        <p class="preco">R$ 450</p>
+        <p class="por">por projeto</p>
+        <ul><li>2 vídeos UGC</li><li>1 foto do produto de brinde</li><li>Roteiro e edição</li></ul>
+      </article>
+      <article class="pacote">
+        <h3>Pacote 3</h3>
+        <p class="preco">R$ 650</p>
+        <p class="por">por projeto</p>
+        <ul><li>3 vídeos UGC</li><li>3 fotos do produto de brinde</li><li>Roteiro e edição</li></ul>
+      </article>
+    </div>
+    <div class="valores-grade revelar">
+      <div class="valores-bloco">
+        <h3>Outros formatos</h3>
+        <ul class="avulsos">
+          <li><span>Story no meu perfil<small>sequência de até 3 stories</small></span><b>R$ 100</b></li>
+          <li><span>Collab no meu perfil<small>vídeo publicado no meu feed e no da marca</small></span><b>+ R$ 200</b></li>
+          <li><span>Foto extra do produto</span><b>R$ 50</b></li>
+          <li><span>Gancho extra para anúncio<small>nova abertura para testar no tráfego</small></span><b>R$ 60</b></li>
+          <li><span>Uso em anúncios por mais 3 meses</span><b>R$ 150</b></li>
+        </ul>
+      </div>
+      <div class="valores-bloco">
+        <h3>O que está incluído</h3>
+        <ul class="incluso">
+          <li>Roteiro aprovado por você antes de gravar</li>
+          <li>Vídeo vertical editado, com legenda</li>
+          <li>Uma rodada de ajuste</li>
+          <li>Uso orgânico vitalício nas redes da marca</li>
+          <li>Uso em anúncios pagos por 3 meses, sem custo extra</li>
+          <li>Entrega em até 7 dias úteis após receber o produto</li>
+        </ul>
+      </div>
+    </div>
+    <p class="valores-nota revelar">Precisa de um formato diferente ou de conteúdo todo mês? Me conta que eu monto uma proposta para a sua marca.</p>
   </div>
 </section>
 
@@ -1344,7 +1431,9 @@ $("#form-contato").addEventListener("submit", async (e) => {
 /* Card de captura: uma vez por visita */
 const modal = $("#modal");
 let focoAnterior = null;
+const modoValores = document.documentElement.classList.contains("modo-valores");
 function abrirModal() {
+  if (modoValores) { $("#investimento").scrollIntoView({ behavior: "smooth" }); return; }
   focoAnterior = document.activeElement;
   modal.classList.add("aberto");
   modal.setAttribute("aria-hidden", "false");
@@ -1443,7 +1532,7 @@ setInterval(montarTarja, 60 * 60 * 1000);
 
 let jaViu = false;
 try { jaViu = sessionStorage.getItem("midiaKitVisto") === "1"; } catch (err) {}
-if (!jaViu) setTimeout(abrirModal, SEGUNDOS_CAPTURA * 1000);
+if (!jaViu && !modoValores) setTimeout(abrirModal, SEGUNDOS_CAPTURA * 1000);
 </script>
 </body>
 </html>
