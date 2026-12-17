@@ -211,6 +211,24 @@
 
   /* ---------- 3. Destaques ---------- */
   .rosinha{background:#fde7ef}
+  /* Métricas */
+  .metricas-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;max-width:940px;margin:0 auto}
+  .rede{position:relative;background:#fff;border-radius:10px;padding:40px 32px 30px;box-shadow:var(--sombra)}
+  .rede:nth-child(1){transform:rotate(-1deg)}
+  .rede:nth-child(2){transform:rotate(1deg)}
+  .rede > .fita{position:absolute;top:-14px;left:50%;translate:-50% 0;rotate:-3deg}
+  .rede-topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px dashed var(--rosa-claro);padding-bottom:16px;margin-bottom:18px}
+  .rede-topo a{color:var(--vermelho);font-weight:700;text-decoration:none}
+  .rede-topo a:hover{text-decoration:underline}
+  .rede-seg{margin:0;font-family:var(--fonte-titulo);font-size:clamp(2.6rem,5vw,3.4rem);color:var(--carvao);line-height:1}
+  .rede-seg small{display:block;font-family:var(--fonte-corpo);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-suave);margin-top:6px}
+  .rede dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+  .rede dl div{background:var(--rosa-claro);border-radius:10px;padding:12px 10px;text-align:center}
+  .rede dt{font-size:.74rem;line-height:1.3;color:var(--texto-suave);order:2}
+  .rede dd{margin:0 0 4px;font-weight:700;font-size:1.25rem;color:var(--vermelho)}
+  .rede dl div{display:flex;flex-direction:column}
+  .rede dd{order:1}
+  .metricas-nota{text-align:center;color:var(--texto-suave);font-size:.85rem;margin:40px auto 0;max-width:620px}
   .card-video{position:relative;display:block;text-decoration:none;color:var(--carvao);background:var(--creme);border-radius:var(--raio);padding:30px 16px 24px;box-shadow:var(--sombra);transition:transform .35s ease}
   /* Pilha de destaques: um card na frente e os outros espiando atrás */
   .carrossel{max-width:520px;margin:0 auto}
@@ -413,6 +431,9 @@
     .pasta-capa .estrela-canto{right:-8px;width:48px;height:48px}
     .papel-grande{padding:48px 22px 32px}
     .papel-grande > .fita.f2{display:none}
+    .metricas-grade{grid-template-columns:1fr;gap:36px}
+    .rede{padding:36px 18px 22px}
+    .rede dd{font-size:1.1rem}
     .pasta-corpo{padding:30px 16px}
     .contato .pasta{padding:44px 16px 28px}
     .ficha{padding:36px 18px 22px}
@@ -504,6 +525,7 @@
     <nav class="menu" id="menu" aria-label="Menu principal">
       <ul>
         <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#metricas">Métricas</a></li>
         <li><a href="#destaques">Destaques</a></li>
         <li><a href="#trabalhos">Trabalhos</a></li>
         <li><a href="#fotos">Fotos</a></li>
@@ -592,11 +614,51 @@
   </div>
 </section>
 
+<!-- ============ 2. MÉTRICAS ============
+     Atualize os números e a data uma vez por mês (painel profissional do Instagram e TikTok Studio). -->
+<section id="metricas" class="quadriculado" aria-labelledby="titulo-metricas">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">ARQUIVO 02</span>
+      <span class="script">Também sou influenciadora</span>
+      <h2 id="titulo-metricas">Métricas</h2>
+      <p>Um recorte do meu alcance. Além do UGC para o seu perfil, também publico no meu.</p>
+    </div>
+    <div class="metricas-grade revelar">
+      <article class="rede">
+        <span class="fita" aria-hidden="true">Instagram</span>
+        <div class="rede-topo">
+          <p class="rede-seg">1.475<small>seguidores</small></p>
+          <a href="https://www.instagram.com/dailyjen.z/" target="_blank" rel="noopener">@dailyjen.z</a>
+        </div>
+        <dl>
+          <div><dt>visualizações em 30 dias</dt><dd>38 mil</dd></div>
+          <div><dt>contas alcançadas</dt><dd>10,1 mil</dd></div>
+          <div><dt>das views vêm de não seguidores</dt><dd>44%</dd></div>
+        </dl>
+      </article>
+      <article class="rede">
+        <span class="fita" aria-hidden="true">TikTok</span>
+        <div class="rede-topo">
+          <p class="rede-seg">2,5 mil<small>seguidores</small></p>
+          <a href="https://www.tiktok.com/@dailyjen.z" target="_blank" rel="noopener">@dailyjen.z</a>
+        </div>
+        <dl>
+          <div><dt>visualizações em 28 dias</dt><dd>76,7 mil</dd></div>
+          <div><dt>no meu vídeo mais visto</dt><dd>41 mil</dd></div>
+          <div><dt>comentários em 28 dias</dt><dd>819</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="metricas-nota revelar">Dados de 11/12/2026, do painel profissional do Instagram e do TikTok Studio.</p>
+  </div>
+</section>
+
 <!-- ============ 3. CONTEÚDOS DE DESTAQUE ============ -->
 <section id="destaques" class="rosinha" aria-labelledby="titulo-destaques">
   <div class="container">
     <div class="cabecalho-secao revelar">
-      <span class="etiqueta">ARQUIVO 02</span>
+      <span class="etiqueta">ARQUIVO 03</span>
       <span class="script">Os queridinhos</span>
       <h2 id="titulo-destaques">Conteúdos de destaque</h2>
       <p>Os vídeos que mostram como eu transformo produto em desejo.</p>
@@ -623,7 +685,7 @@
 <section id="trabalhos" aria-labelledby="titulo-trabalhos">
   <div class="container">
     <div class="cabecalho-secao revelar">
-      <span class="etiqueta">ARQUIVO 03</span>
+      <span class="etiqueta">ARQUIVO 04</span>
       <span class="script">Meu portfólio</span>
       <h2 id="titulo-trabalhos">Trabalhos por nicho</h2>
       <p>Escolha uma aba da pasta e veja o que eu já criei em cada nicho.</p>
@@ -642,7 +704,7 @@
 <section id="fotos" class="mural-secao quadriculado" aria-labelledby="titulo-fotos">
   <div class="container">
     <div class="cabecalho-secao revelar">
-      <span class="etiqueta">ARQUIVO 04</span>
+      <span class="etiqueta">ARQUIVO 05</span>
       <span class="script">Bastidores</span>
       <h2 id="titulo-fotos">Fotos com produtos</h2>
       <p>Luz natural e rotina de verdade: é assim que o seu produto aparece comigo.</p>
@@ -659,7 +721,7 @@
   <!-- O fundo é a foto da variável --foto-servicos, embaçada e tingida de rosa -->
   <div class="container">
     <div class="cabecalho-secao revelar">
-      <span class="etiqueta">ARQUIVO 05</span>
+      <span class="etiqueta">ARQUIVO 06</span>
       <span class="script">Com muito capricho</span>
       <h2 id="titulo-servicos">Como eu te ajudo</h2>
       <p>Formatos pensados para cada fase da sua marca.</p>
@@ -694,7 +756,7 @@
 <section id="contato" class="contato" aria-labelledby="titulo-contato">
   <div class="container">
     <div class="cabecalho-secao revelar">
-      <span class="etiqueta">ARQUIVO 06</span>
+      <span class="etiqueta">ARQUIVO 07</span>
       <span class="script">Vamos nessa?</span>
       <h2 id="titulo-contato">Bora criar juntos</h2>
       <p>Me conta sobre a sua marca e eu respondo rapidinho.</p>
