@@ -602,7 +602,7 @@
       <span class="etiqueta">ARQUIVO 02</span>
       <span class="script">Os queridinhos</span>
       <h2 id="titulo-destaques">Conteúdos de destaque</h2>
-      <p>Os três vídeos que mostram como eu transformo produto em desejo.</p>
+      <p>Os vídeos que mostram como eu transformo produto em desejo.</p>
     </div>
     <!-- Os cards são gerados a partir do array DESTAQUES no script.
          LINK DO VÍDEO: campo "link" de cada item.
@@ -610,7 +610,7 @@
          Enquanto "capa" estiver vazio, aparece o bloco em degradê. -->
     <div class="carrossel revelar" role="region" aria-roledescription="carrossel" aria-label="Conteúdos de destaque">
       <div class="carrossel-topo">
-        <span class="contador-pilha" id="contador-pilha" aria-live="polite">01 / 03</span>
+        <span class="contador-pilha" id="contador-pilha" aria-live="polite">01 / 04</span>
         <div class="setas">
           <button class="seta" type="button" data-dir="-1" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="seta" type="button" data-dir="1" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -841,14 +841,6 @@ const MARCAS = ["Eudora", "Color Wow", "Garnier", "Márcia Cosméticos", "Natura
    titulo: nome do vídeo | contexto: frase opcional embaixo do título (deixe "" para não mostrar) */
 const DESTAQUES = [
   {
-    etiqueta: "FORJA ASSESSORIA",
-    link: "https://www.instagram.com/reel/DfnimN2PnVH/",
-    capa: capaYoutube("https://youtube.com/shorts/17V4TpryOmY"),
-    numero: "Storytelling", rotulo: "formato",
-    titulo: "Meu treino com a Forja",
-    contexto: ""
-  },
-  {
     etiqueta: "MÉLIUZ",
     link: "https://www.instagram.com/reel/Dd4EdJ8xmfm/",
     capa: IMAGENS.capaMeliuz,
@@ -857,11 +849,27 @@ const DESTAQUES = [
     contexto: ""
   },
   {
+    etiqueta: "FORJA ASSESSORIA",
+    link: "https://www.instagram.com/reel/DfnimN2PnVH/",
+    capa: capaYoutube("https://youtube.com/shorts/17V4TpryOmY"),
+    numero: "Storytelling", rotulo: "formato",
+    titulo: "Meu treino com a Forja",
+    contexto: ""
+  },
+  {
     etiqueta: "COLOR WOW",
     link: "https://www.instagram.com/reel/DdWo0LRBd_W/",
     capa: IMAGENS.capaColorwow,
     numero: "Antes e depois", rotulo: "formato",
     titulo: "Transformação",
+    contexto: ""
+  },
+  {
+    etiqueta: "NIVEA",
+    link: "https://youtube.com/shorts/8MfdTTK2b40",
+    capa: "nivea.jpg",
+    numero: "Review", rotulo: "formato",
+    titulo: "Nivea Facial Vitamina C",
     contexto: ""
   }
 ];
@@ -892,7 +900,7 @@ const TRABALHOS = [
   { nicho: "cabelo", titulo: "Natura", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/V5Zk2tyMHx8", imagem: "" },
   { nicho: "pele", titulo: "L'Oréal Paris", descricao: "Vídeo UGC de protetor solar", link: "https://youtube.com/shorts/W1fVBE7s_MQ", imagem: "", destaque: true },
   { nicho: "pele", titulo: "Garnier", descricao: "Vídeo UGC de skincare", link: "https://youtube.com/shorts/BSlo5sbkl48", imagem: "" },
-  { nicho: "pele", titulo: "Nivea", descricao: "Vídeo UGC de skincare", link: "https://youtube.com/shorts/8MfdTTK2b40", imagem: "" },
+  { nicho: "pele", titulo: "Nivea", descricao: "Vídeo UGC de skincare", link: "https://youtube.com/shorts/8MfdTTK2b40", imagem: "nivea.jpg" },
   { nicho: "pele", titulo: "Natura", descricao: "Vídeo UGC de cuidados com o corpo", link: "https://youtube.com/shorts/_y3txffcSiM", imagem: "" },
   { nicho: "pele", titulo: "Rexona", descricao: "Vídeo UGC de autocuidado", link: "https://youtube.com/shorts/AccJSQsokaU", imagem: "rexona.jpg" },
   { nicho: "pele", titulo: "Lux", descricao: "Vídeo UGC de cuidados com o corpo", link: "https://youtube.com/shorts/hVfXLtJhOeM", imagem: "" },
