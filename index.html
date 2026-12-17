@@ -547,7 +547,7 @@ try { if (new URLSearchParams(location.search).has("valores")) document.document
   .pacote ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.95rem}
   .pacote li{display:flex;gap:10px;align-items:flex-start}
   .pacote li::before{content:"\2726";color:var(--vermelho);flex:none}
-  .valores-grade{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:980px;margin:28px auto 0}
+  .valores-grade{display:grid;grid-template-columns:1fr;gap:24px;max-width:720px;margin:28px auto 0}
   .valores-bloco{background:#fff;border-radius:var(--raio);padding:30px 32px;box-shadow:var(--sombra)}
   .valores-bloco h3{font-size:1.3rem;color:var(--carvao);margin:0 0 14px}
   .avulsos{list-style:none;margin:0;padding:0}
@@ -893,14 +893,6 @@ try { if (new URLSearchParams(location.search).has("valores")) document.document
     </div>
     <div class="valores-grade revelar">
       <div class="valores-bloco">
-        <h3>Outros formatos</h3>
-        <ul class="avulsos">
-          <li><span>Story no meu perfil<small>sequência de até 3 stories</small></span><b>R$ 100</b></li>
-          <li><span>Collab no meu perfil<small>vídeo publicado no meu feed e no da marca</small></span><b>+ R$ 200</b></li>
-          <li><span>Foto extra com o produto</span><b>R$ 50</b></li>
-        </ul>
-      </div>
-      <div class="valores-bloco">
         <h3>O que está incluído</h3>
         <ul class="incluso">
           <li>Roteiro aprovado por você antes de gravar</li>
@@ -909,6 +901,14 @@ try { if (new URLSearchParams(location.search).has("valores")) document.document
           <li>Uso orgânico vitalício nas redes da marca</li>
           <li>Uso em anúncios pagos por 3 meses, sem custo extra</li>
           <li>Entrega em até 7 dias úteis após receber o produto</li>
+        </ul>
+      </div>
+      <div class="valores-bloco">
+        <h3>Outros formatos</h3>
+        <ul class="avulsos">
+          <li><span>Story no meu perfil<small>sequência de até 3 stories</small></span><b>R$ 100</b></li>
+          <li><span>Collab no meu perfil<small>vídeo publicado no meu feed e no da marca</small></span><b>+ R$ 200</b></li>
+          <li><span>Foto extra com o produto</span><b>R$ 50</b></li>
         </ul>
       </div>
     </div>
