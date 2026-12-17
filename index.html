@@ -245,7 +245,7 @@
   .card-video .capa-video:has(img) .play{top:auto;left:auto;right:14px;bottom:14px;transform:none;width:56px;height:56px}
   .card-video:hover .capa-video:has(img) .play{transform:scale(1.08)}
   .card-video .corpo{padding:20px 6px 0;text-align:center}
-  .card-video .numero{font-family:var(--fonte-titulo);font-size:2.8rem;color:var(--vermelho);line-height:1}
+  .card-video .numero{font-family:var(--fonte-titulo);font-size:2.1rem;color:var(--vermelho);line-height:1.05}
   .card-video .rotulo{display:block;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);margin:6px 0 12px}
   .card-video h3{font-size:1.1rem;font-weight:600;margin-bottom:18px}
   .card-video p{font-size:.92rem;color:var(--texto-suave);margin:0 0 18px}
@@ -313,6 +313,20 @@
   .servico .fita{top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg)}
   .servico h3{font-family:var(--fonte-script);font-weight:400;font-size:2.4rem;color:var(--vermelho);margin-bottom:10px;line-height:1.1}
   .servico p{font-size:.95rem;color:var(--texto-suave);margin:0}
+
+  /* O que eu entrego: formatos e passo a passo */
+  .entrega{position:relative;margin-top:72px;border-radius:10px;padding:52px 44px 40px;box-shadow:var(--sombra);transform:rotate(-.5deg)}
+  .entrega > .fita{top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+  .entrega-grade{display:grid;grid-template-columns:1fr 1fr;gap:44px;transform:rotate(.5deg)}
+  .entrega h3{font-family:var(--fonte-titulo);font-weight:400;font-size:1.8rem;color:var(--carvao);margin-bottom:16px}
+  .formatos{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+  .formatos li{background:#fff;color:var(--vermelho);font-weight:600;font-size:.88rem;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(208,16,58,.25);box-shadow:var(--sombra-sm)}
+  .entrega .danco{font-size:2rem;color:var(--vermelho);margin:18px 0 0}
+  .passos{list-style:none;counter-reset:passo;padding:0;margin:0 0 24px}
+  .passos li{counter-increment:passo;position:relative;padding:0 0 14px 52px}
+  .passos li::before{content:counter(passo);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--vermelho);color:#fff;display:grid;place-items:center;font-weight:700}
+  .passos strong{display:block;color:var(--carvao)}
+  .passos span{font-size:.92rem;color:var(--texto-suave)}
 
   /* ---------- 7. Contato ---------- */
   .contato .arquivo .renda{inset:24px -30px -26px -30px;transform:rotate(1deg)}
@@ -408,6 +422,8 @@
     .contato .pasta{padding:44px 16px 28px}
     .ficha{padding:36px 18px 22px}
     .servicos-grade{grid-template-columns:1fr}
+    .entrega{padding:46px 20px 30px}
+    .entrega-grade{grid-template-columns:1fr;gap:34px}
     .servico:nth-child(3n+2){transform:rotate(1.5deg)}
     .aba-filtro{padding:10px 16px 8px;font-size:.75rem}
     .abas{padding-left:10px}
@@ -520,8 +536,8 @@
         <div class="capa-grade">
           <div class="capa-texto">
             <p class="kicker"><span class="traco" aria-hidden="true"></span>UGC Creator <span class="sep" aria-hidden="true">|</span> <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Feira de Santana, BA</span></p>
-            <h1 id="titulo-capa">Conteúdo que faz sua marca <span class="escolhida">ser escolhida</span></h1>
-            <p class="frase">Vídeos com rotina de verdade, do primeiro segundo à decisão de compra, pensados para conectar a sua marca com quem assiste.</p>
+            <h1 id="titulo-capa">Histórias reais que fazem sua marca <span class="escolhida">ser escolhida</span></h1>
+            <p class="frase">Conecto a sua marca a mulheres com rotina corrida que buscam produtos que facilitam o dia a dia.</p>
             <div class="botoes">
               <a class="btn btn-creme" href="#contato">Quero criar com a Jen</a>
               <a class="btn btn-contorno" href="#trabalhos">Ver os trabalhos</a>
@@ -534,7 +550,7 @@
             <!-- Notinhas flutuantes: só com informações reais. Troque por depoimentos quando tiver -->
             <p class="nota n1 flutua"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#brilho"/></svg></span><span>Já criei para <strong>Eudora, Natura, Garnier</strong> e mais</span></p>
             <p class="nota n2 flutua"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#brilho"/></svg></span><span>Roteiro aprovado antes de gravar e entrega em até <strong>7 dias úteis</strong></span></p>
-            <p class="nota n3 flutua devagar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#brilho"/></svg></span><span><strong>833 views</strong> no meu reels de destaque</span></p>
+            <p class="nota n3 flutua devagar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#brilho"/></svg></span><span><strong>Storytelling</strong> que gera identificação e desejo</span></p>
           </div>
         </div>
       </div>
@@ -562,13 +578,15 @@
         </div>
         <div class="sobre-texto">
           <span class="script">Prazer, Jen</span>
-          <h2 id="titulo-sobre">Conteúdo que nasce da vida real</h2>
-          <p>Tenho 25 anos, moro em Feira de Santana, no interior da Bahia, e sou estudante de Direito. Todo dia eu vivo na prática o desafio de conciliar estudos, trabalho, autocuidado e vida pessoal.</p>
-          <p>É dessa rotina real que nasce a minha forma de criar: mostro produtos que facilitam o dia a dia e conecto marcas a pessoas que se reconhecem em mim.</p>
-          <ul class="promessas">
-            <li><svg aria-hidden="true"><use href="#brilho"/></svg> Roteiro aprovado antes de gravar</li>
-            <li><svg aria-hidden="true"><use href="#brilho"/></svg> Uma rodada de ajuste inclusa</li>
-            <li><svg aria-hidden="true"><use href="#brilho"/></svg> Entrega em até 7 dias úteis</li>
+          <h2 id="titulo-sobre">Histórias que nascem da vida real</h2>
+          <p>Tenho 25 anos, sou estudante de Direito e moro sozinha em Feira de Santana, no interior da Bahia. Todo dia vivo na prática os desafios e as descobertas de conciliar estudos, trabalho, autocuidado e vida pessoal.</p>
+          <p>É dessa rotina real e corrida que nasce o meu conteúdo: transformo momentos do dia a dia em histórias que geram identificação, conexão e desejo. Falo com mulheres que se reconhecem nessa rotina e procuram produtos que facilitem a vida.</p>
+          <p>Minha comunicação é natural e espontânea, mas cada detalhe é pensado. Até a unha eu pinto combinando com a marca.</p>
+          <!-- Para quem eu falo: os assuntos do meu público -->
+          <ul class="promessas" aria-label="Assuntos do meu conteúdo">
+            <li><svg aria-hidden="true"><use href="#brilho"/></svg> Beleza e autocuidado</li>
+            <li><svg aria-hidden="true"><use href="#brilho"/></svg> Moda e lifestyle</li>
+            <li><svg aria-hidden="true"><use href="#brilho"/></svg> Apps e tech</li>
           </ul>
           <p class="assinatura">Jeniffer Lima<small>UGC Creator</small></p>
         </div>
@@ -584,7 +602,7 @@
       <span class="etiqueta">ARQUIVO 02</span>
       <span class="script">Os queridinhos</span>
       <h2 id="titulo-destaques">Conteúdos de destaque</h2>
-      <p>Vídeos que mostram como eu transformo produto em desejo.</p>
+      <p>Os três vídeos que mostram como eu transformo produto em desejo.</p>
     </div>
     <!-- Os cards são gerados a partir do array DESTAQUES no script.
          LINK DO VÍDEO: campo "link" de cada item.
@@ -592,7 +610,7 @@
          Enquanto "capa" estiver vazio, aparece o bloco em degradê. -->
     <div class="carrossel revelar" role="region" aria-roledescription="carrossel" aria-label="Conteúdos de destaque">
       <div class="carrossel-topo">
-        <span class="contador-pilha" id="contador-pilha" aria-live="polite">01 / 04</span>
+        <span class="contador-pilha" id="contador-pilha" aria-live="polite">01 / 03</span>
         <div class="setas">
           <button class="seta" type="button" data-dir="-1" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="seta" type="button" data-dir="1" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -650,6 +668,28 @@
       <p>Formatos pensados para cada fase da sua marca.</p>
     </div>
     <ul class="servicos-grade" id="servicos-grade"></ul>
+
+    <!-- O que eu entrego: formatos (array FORMATOS no script) e o passo a passo -->
+    <div class="entrega quadriculado revelar">
+      <span class="fita">o que eu entrego</span>
+      <div class="entrega-grade">
+        <div>
+          <h3>Formatos que eu gravo</h3>
+          <ul class="formatos" id="formatos"></ul>
+          <p class="danco script">E o que tocar, eu danço ✦</p>
+        </div>
+        <div>
+          <h3>Como funciona</h3>
+          <ol class="passos">
+            <li><strong>Briefing e roteiro</strong><span>Você me conta da marca e eu envio o roteiro para aprovar antes de gravar.</span></li>
+            <li><strong>Gravação e edição</strong><span>Vídeo vertical, pronto para postar ou anunciar.</span></li>
+            <li><strong>Ajuste</strong><span>Uma rodada de ajuste inclusa.</span></li>
+            <li><strong>Entrega</strong><span>Em até 7 dias úteis.</span></li>
+          </ol>
+          <button class="btn btn-vermelho" type="button" data-abrir-kit>Ver valores e pacotes</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -797,13 +837,14 @@ const MARCAS = ["Eudora", "Color Wow", "Garnier", "Márcia Cosméticos", "Natura
    etiqueta: texto da fitinha em cima do card (ex: nome da marca)
    link: endereço do vídeo (abre ao clicar no card)
    capa: imagem vertical 9:16 (ex: "capa-reel-1.jpg" ou IMAGENS.nome). Vazio = bloco em degradê
+   numero: texto grande do card (hoje, o formato do vídeo) | rotulo: legenda pequena embaixo dele
    titulo: nome do vídeo | contexto: frase opcional embaixo do título (deixe "" para não mostrar) */
 const DESTAQUES = [
   {
     etiqueta: "FORJA ASSESSORIA",
     link: "https://www.instagram.com/reel/DfnimN2PnVH/",
     capa: capaYoutube("https://youtube.com/shorts/17V4TpryOmY"),
-    numero: "1.074", rotulo: "views no reels",
+    numero: "Storytelling", rotulo: "formato",
     titulo: "Meu treino com a Forja",
     contexto: ""
   },
@@ -811,7 +852,7 @@ const DESTAQUES = [
     etiqueta: "MÉLIUZ",
     link: "https://www.instagram.com/reel/Dd4EdJ8xmfm/",
     capa: IMAGENS.capaMeliuz,
-    numero: "833", rotulo: "views no reels",
+    numero: "Tutorial", rotulo: "formato",
     titulo: "Não joguem suas notas fora",
     contexto: ""
   },
@@ -819,27 +860,18 @@ const DESTAQUES = [
     etiqueta: "COLOR WOW",
     link: "https://www.instagram.com/reel/DdWo0LRBd_W/",
     capa: IMAGENS.capaColorwow,
-    numero: "723", rotulo: "views no reels",
+    numero: "Antes e depois", rotulo: "formato",
     titulo: "Transformação",
-    contexto: ""
-  },
-  {
-    etiqueta: "MÁRCIA COSMÉTICOS",
-    link: "https://www.instagram.com/reel/DeUix1bRobJ/",
-    capa: IMAGENS.capaMarcia,
-    numero: "422", rotulo: "views no reels",
-    titulo: "Hidratação intensa para uma semana intensa",
     contexto: ""
   }
 ];
 
 /* Nichos das abas (o primeiro mostra tudo) */
 const NICHOS = [
-  { id: "todos",    nome: "Todos" },
-  { id: "beleza",   nome: "Beleza" },
-  { id: "skincare", nome: "Skincare" },
-  { id: "fitness",  nome: "Fitness" },
-  { id: "tech",     nome: "Tech" }
+  { id: "todos",  nome: "Todos" },
+  { id: "cabelo", nome: "Cabelo" },
+  { id: "pele",   nome: "Pele e corpo" },
+  { id: "apps",   nome: "Apps e tech" }
 ];
 
 /* Trabalhos da galeria
@@ -849,24 +881,24 @@ const NICHOS = [
    imagem: capa do trabalho. Vazio = usa a capa do próprio YouTube automaticamente
    (para outros sites, coloque o nome de uma imagem, ex: "eudora-1.jpg") */
 const TRABALHOS = [
-  { nicho: "beleza", titulo: "Eudora",            descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/vVsF1Ni8UPc", imagem: "" },
-  { nicho: "beleza", titulo: "Eudora",            descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/kRMpwOjV15s", imagem: "" },
-  { nicho: "beleza", titulo: "Color Wow",         descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/XaWLpU6BOJI", imagem: "" },
-  { nicho: "beleza", titulo: "Color Wow",         descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/yA7eI9D5jAQ", imagem: "" },
-  { nicho: "beleza", titulo: "Color Wow",         descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/fXBXXGf0qE4", imagem: "" },
-  { nicho: "beleza", titulo: "Márcia Cosméticos", descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/QQHtVFwzlMs", imagem: "" },
-  { nicho: "beleza", titulo: "Natura",            descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/h0OkZmKxZyk", imagem: "" },
-  { nicho: "beleza", titulo: "Natura",            descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/V5Zk2tyMHx8", imagem: "" },
-  { nicho: "beleza", titulo: "Natura",            descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/_y3txffcSiM", imagem: "" },
-  { nicho: "beleza", titulo: "Garnier",           descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/BSlo5sbkl48", imagem: "" },
-  { nicho: "beleza", titulo: "Nivea",             descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/8MfdTTK2b40", imagem: "" },
-  { nicho: "beleza",   titulo: "L'Oréal Paris",   descricao: "Vídeo UGC de protetor solar", link: "https://youtube.com/shorts/W1fVBE7s_MQ", imagem: "", destaque: true },
-  { nicho: "beleza", titulo: "Dove",              descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/M0kBpRQ9uKw", imagem: "", destaque: true },
-  { nicho: "beleza", titulo: "Rexona",            descricao: "Vídeo UGC de autocuidado", link: "https://youtube.com/shorts/AccJSQsokaU", imagem: "rexona.jpg" },
-  { nicho: "beleza", titulo: "Lux",               descricao: "Vídeo UGC de beleza", link: "https://youtube.com/shorts/hVfXLtJhOeM", imagem: "" },
-  { nicho: "tech",   titulo: "Méliuz",            descricao: "Vídeo UGC de tecnologia", link: "https://youtube.com/shorts/eyqhV5FUkQI", imagem: "", destaque: true },
-  { nicho: "tech",   titulo: "Mercado Livre",     descricao: "Vídeo UGC de tecnologia", link: "https://youtube.com/shorts/rUqj5x8sNZY", imagem: "" },
-  { nicho: "fitness", titulo: "Forja Assessoria", descricao: "Vídeo UGC de app fitness", link: "https://youtube.com/shorts/17V4TpryOmY", imagem: "", destaque: true }
+  { nicho: "cabelo", titulo: "Dove", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/M0kBpRQ9uKw", imagem: "", destaque: true },
+  { nicho: "cabelo", titulo: "Eudora", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/vVsF1Ni8UPc", imagem: "" },
+  { nicho: "cabelo", titulo: "Eudora", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/kRMpwOjV15s", imagem: "" },
+  { nicho: "cabelo", titulo: "Color Wow", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/XaWLpU6BOJI", imagem: "" },
+  { nicho: "cabelo", titulo: "Color Wow", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/yA7eI9D5jAQ", imagem: "" },
+  { nicho: "cabelo", titulo: "Color Wow", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/fXBXXGf0qE4", imagem: "" },
+  { nicho: "cabelo", titulo: "Márcia Cosméticos", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/QQHtVFwzlMs", imagem: "" },
+  { nicho: "cabelo", titulo: "Natura", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/h0OkZmKxZyk", imagem: "" },
+  { nicho: "cabelo", titulo: "Natura", descricao: "Vídeo UGC de cabelo", link: "https://youtube.com/shorts/V5Zk2tyMHx8", imagem: "" },
+  { nicho: "pele", titulo: "L'Oréal Paris", descricao: "Vídeo UGC de protetor solar", link: "https://youtube.com/shorts/W1fVBE7s_MQ", imagem: "", destaque: true },
+  { nicho: "pele", titulo: "Garnier", descricao: "Vídeo UGC de skincare", link: "https://youtube.com/shorts/BSlo5sbkl48", imagem: "" },
+  { nicho: "pele", titulo: "Nivea", descricao: "Vídeo UGC de skincare", link: "https://youtube.com/shorts/8MfdTTK2b40", imagem: "" },
+  { nicho: "pele", titulo: "Natura", descricao: "Vídeo UGC de cuidados com o corpo", link: "https://youtube.com/shorts/_y3txffcSiM", imagem: "" },
+  { nicho: "pele", titulo: "Rexona", descricao: "Vídeo UGC de autocuidado", link: "https://youtube.com/shorts/AccJSQsokaU", imagem: "rexona.jpg" },
+  { nicho: "pele", titulo: "Lux", descricao: "Vídeo UGC de cuidados com o corpo", link: "https://youtube.com/shorts/hVfXLtJhOeM", imagem: "" },
+  { nicho: "apps", titulo: "Méliuz", descricao: "Vídeo UGC de app de cashback", link: "https://youtube.com/shorts/eyqhV5FUkQI", imagem: "", destaque: true },
+  { nicho: "apps", titulo: "Forja Assessoria", descricao: "Vídeo UGC de app fitness", link: "https://youtube.com/shorts/17V4TpryOmY", imagem: "", destaque: true },
+  { nicho: "apps", titulo: "Mercado Livre", descricao: "Vídeo UGC de app de compras", link: "https://youtube.com/shorts/rUqj5x8sNZY", imagem: "" }
 ];
 
 /* Mural de fotos com produtos
@@ -894,6 +926,9 @@ const SERVICOS = [
   { titulo: "No meu perfil",        descricao: "Conteúdos publicados no meu Instagram ou TikTok, falando diretamente com a minha comunidade." },
   { titulo: "Pacote mensal",        descricao: "Uma leva de conteúdos todo mês, com planejamento e valor especial." }
 ];
+
+/* Formatos que eu gravo (etiquetas da seção "o que eu entrego") */
+const FORMATOS = ["Storytelling", "Unboxing e primeiras impressões", "Demonstração e tutorial", "Vlog de rotina", "Lifestyle", "Review e depoimento", "Antes e depois", "Voice over", "B-roll"];
 
 /* Segundos até o card de valores e pacotes aparecer */
 const SEGUNDOS_CAPTURA = 7;
@@ -933,7 +968,7 @@ const botaoAssistir = (texto) => `<span class="assistir">${texto}<span class="ma
 /* Destaques */
 $("#destaques-grade").innerHTML = DESTAQUES.map((d, i) => `
   <a class="card-video" href="${esc(d.link)}" target="_blank" rel="noopener"
-     aria-label="Assistir ${esc(d.titulo)}, ${esc(d.numero)} ${esc(d.rotulo)}">
+     aria-label="Assistir ${esc(d.titulo)}, ${esc(d.rotulo)}: ${esc(d.numero)}">
     <span class="fita" aria-hidden="true">${esc(d.etiqueta)}</span>
     <div class="capa-video" ${d.capa ? "" : `role="img" aria-label="Capa do vídeo ${i + 1}"`}>
       ${blocoCapa(d.capa, "capa do reels 9:16", "Capa do vídeo para " + d.etiqueta)}
@@ -1075,6 +1110,9 @@ $("#servicos-grade").innerHTML = SERVICOS.map((s, i) => `
     <p>${esc(s.descricao)}</p>
   </li>`).join("");
 
+/* Formatos */
+$("#formatos").innerHTML = FORMATOS.map(f => `<li>${esc(f)}</li>`).join("");
+
 /* Ano automático */
 $("#ano").textContent = new Date().getFullYear();
 
@@ -1174,6 +1212,7 @@ function fecharModal() {
   if (focoAnterior) focoAnterior.focus();
 }
 $("#botao-kit").addEventListener("click", abrirModal);
+document.querySelectorAll("[data-abrir-kit]").forEach(b => b.addEventListener("click", abrirModal));
 modal.querySelectorAll("[data-fechar]").forEach(el => el.addEventListener("click", fecharModal));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modal.classList.contains("aberto")) fecharModal();
