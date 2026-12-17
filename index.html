@@ -163,17 +163,17 @@
   .capa .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .btn-contorno-escuro{border-color:var(--carvao);color:var(--carvao);background:transparent}
   .btn-contorno-escuro:hover{background:var(--carvao);color:var(--creme)}
-  .capa-foto{position:relative;align-self:end;display:flex;justify-content:center}
+  .capa-foto{position:relative;align-self:start;display:flex;justify-content:center}
   .circulo{position:absolute;left:50%;bottom:6%;width:92%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--rosa-claro),var(--rosa-fundo) 55%,var(--rosa-forte) 100%)}
-  .capa-polaroid{position:relative;z-index:2;align-self:center;height:auto;width:min(100%,380px);margin:24px 0 40px;padding:14px 14px 58px;transform:rotate(3deg)}
-  .capa-polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
-  .capa-polaroid .fita{position:absolute;top:-14px;left:8%;rotate:-5deg;z-index:3}
+  .capa-polaroid{position:relative;z-index:2;align-self:flex-start;height:auto;width:min(100%,360px);margin:36px 0 40px;padding:14px 14px 58px}
+  .capa-polaroid img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center}
+  .capa-polaroid .clipe{position:absolute;top:-46px;left:50%;width:100px;height:74px;margin-left:-50px;z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
   .nota{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;max-width:250px;background:rgba(255,255,255,.94);border-radius:18px;padding:12px 16px;box-shadow:var(--sombra);font-size:.85rem;line-height:1.4;color:var(--texto)}
   .nota .ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--rosa-claro);display:grid;place-items:center;color:var(--vermelho)}
   .nota .ic svg{width:18px;height:18px;fill:currentColor}
   .nota strong{color:var(--vermelho)}
-  .nota.n1{top:4%;right:-8%}
-  .nota.n3{bottom:22%;left:-12%;animation-delay:-3.5s}
+  .nota.n1{bottom:-3%;right:-6%}
+  .nota.n3{bottom:30%;left:-12%;animation-delay:-3.5s}
   .capa .faixa{margin-top:72px}
   /* Botão fixo de valores e pacotes */
   .botao-kit{position:fixed;right:18px;bottom:18px;z-index:90;display:inline-flex;align-items:center;gap:8px;background:var(--carvao);color:var(--creme);border:0;border-radius:999px;padding:14px 22px;font-family:var(--fonte-corpo);font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:var(--sombra);transition:transform .25s}
@@ -422,7 +422,7 @@
     .capa-grade{min-height:0}
     .capa-texto{padding:28px 0 0}
     .pasta-capa{padding:0 22px}
-    .capa-polaroid{width:min(80%,340px);margin-bottom:28px}
+    .capa-polaroid{width:min(80%,340px);margin-bottom:28px;align-self:center}
     .capa-foto{flex-direction:column;align-items:center;gap:10px;padding-bottom:8px}
     .capa-foto .nota{position:static;max-width:340px;width:100%;margin:0}
   }
@@ -582,10 +582,10 @@
           </div>
           <div class="capa-foto">
             <div class="circulo" aria-hidden="true"></div>
-            <!-- FOTO DA CAPA: para trocar, substitua o arquivo capa.jpg (de preferência vertical, 4:5) -->
+            <!-- FOTO DA CAPA: para trocar, substitua o arquivo capa.jpg (vertical, 2:3) -->
             <figure class="polaroid capa-polaroid">
-              <span class="fita" aria-hidden="true">@dailyjen.z</span>
-              <img src="capa.jpg" alt="Jeniffer Lima sorrindo de lado, com cabelo cacheado ruivo e blusa vermelha" width="800" height="1000">
+              <svg class="clipe" aria-hidden="true"><use href="#prendedor"/></svg>
+              <img src="capa.jpg" alt="Jeniffer Lima sorrindo de lado, com cabelo cacheado ruivo e blusa vermelha" width="800" height="1200">
               <figcaption class="legenda-mao">Jeniffer Lima</figcaption>
             </figure>
             <!-- Notinhas flutuantes: só com informações reais. Troque por depoimentos quando tiver -->
